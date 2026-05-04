@@ -1,0 +1,62 @@
+Program:
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class AlertHandling {
+    public static void main(String[] args) throws InterruptedException {
+
+        WebDriver driver = new ChromeDriver();
+
+        // Open URL
+        driver.get("https://vinothqaacademy.com/alert-and-popup/");
+
+        driver.manage().window().maximize();
+
+        // 1. Simple Alert
+        driver.findElement(By.name("alertbox")).click();
+
+        Alert a = driver.switchTo().alert();
+
+        // Get text
+        System.out.println("Simple Alert Text: " + a.getText());
+
+        // Click OK
+        a.accept();
+
+        Thread.sleep(2000);
+
+        // 2. Confirm Alert
+        driver.findElement(By.name("confirmalertbox")).click();
+
+        Alert b = driver.switchTo().alert();
+
+        System.out.println("Confirm Alert Text: " + b.getText());
+
+        // Click Cancel
+        b.dismiss();
+
+        Thread.sleep(2000);
+
+        // 3. Prompt Alert
+        driver.findElement(By.name("promptalertbox1234")).click();
+
+        Alert c = driver.switchTo().alert();
+
+        System.out.println("Prompt Alert Text: " + c.getText());
+
+        // Enter input
+        c.sendKeys("Anbukkarasi");
+
+        // Click OK
+        c.accept();
+
+        driver.quit();
+    }
+}
+
+Output:
+Simple Alert Text: I am an alert box!
+Confirm Alert Text: Confirm pop up with OK and Cancel button
+Prompt Alert Text: Do you like Automation ?
